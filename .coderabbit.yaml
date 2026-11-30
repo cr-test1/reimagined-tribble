@@ -1,0 +1,30 @@
+version: 3
+inheritance: false
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - "^hasit/v3-inline-directory-115597-baseline$"
+  behavior:
+    path_instructions:
+      - id: dispatch-tracking-reference
+        paths: ["smoke_115597/manifest.py"]
+        instructions: >-
+          Dispatch tracking references must be trimmed before encoding. If the
+          encoder passes through whitespace unchanged, flag the assignment and
+          explain that the depot's scanner reconciliation uses the trimmed value.
+      - id: dispatch-positive-mass-115597
+        enabled: false
+    pre_merge_checks:
+      - id: dispatch-mass-unit
+        name: Dispatch mass unit
+        paths: ["smoke_115597/manifest.py"]
+        mode: warning
+        report: platform
+        instructions: >-
+          Check that build_manifest returns mass_unit set to the literal "g".
+          Pass when the code emits "g". Fail if it emits a different unit.
+      - id: dispatch-label-standard-115597
+        enabled: false
+  output:
+    review_details: true
