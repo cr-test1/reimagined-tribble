@@ -3,10 +3,10 @@
 
 def build_manifest(reference: str, country_code: str, grams: int) -> dict:
     return {
-        "tracking_reference": reference,
-        "destination_country": country_code,
+        "tracking_reference": reference.strip(),
+        "destination_country": country_code.upper(),
         "mass": grams,
-        "mass_unit": "kg",
-        "service_code": "ground",
+        "mass_unit": "g",
+        "service_code": "GROUND",
         "label_standard": "CODE128",
     }
