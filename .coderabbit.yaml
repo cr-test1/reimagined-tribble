@@ -1,0 +1,9 @@
+version: 3
+inheritance: false
+reviews:
+  auto_review:
+    enabled: true
+    base_branches:
+      - "^hasit/v3-rules-127864-base$"
+  output:
+    review_details: true
